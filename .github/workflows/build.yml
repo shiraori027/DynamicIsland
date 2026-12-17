@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: unzip -o DynamicIsland.zip
+      - run: sed -i '/FLAG_NOT_TOUCHABLE/d' app/src/main/java/com/example/dynamicisland/OverlayService.kt
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v6
         with:
